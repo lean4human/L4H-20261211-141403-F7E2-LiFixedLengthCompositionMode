@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $n$ and $q$, let $A(n,q)$ count the ordered lists of exactly $n$ positive integers whose sum is $2n$ and whose largest part is exactly $q$.",
+      "id": "composition-count",
+      "lean_fragment": "Nat.card {composition : Composition total //\n      composition.length = length ∧ composition.blocks.foldr max 0 = maximum}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n>2$, is there a positive integer $q$ such that",
+      "id": "universal-domain-and-witness",
+      "lean_fragment": "∀ n : ℕ, 2 < n → ∃ q : ℕ, 0 < q ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nq\\in\\bigl\\{\\lfloor\\log_2 n\\rfloor,\\ \\lfloor\\log_2 n\\rfloor+1\\bigr\\}\\quad\\text{and}\\quad A(n,r)\\le A(n,q)\\quad\\text{for every integer }r\\ge1?\n$$",
+      "id": "two-candidate-indices",
+      "lean_fragment": "(q = n.log2 ∨ q = n.log2 + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "several values of $q$ may attain the same maximum.",
+      "id": "maximum-comparison-and-ties",
+      "lean_fragment": "∀ r : ℕ, 0 < r → count n (2 * n) r ≤ count n (2 * n) q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5b021db73bdafe3e97ced9635e6c23855d39033e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the exact counts of ordered positive compositions and compares every positive index with a single proposed mode. The fixed Trureturing declaration formally refutes the assertion using three parts of total six.",
+      "credit": "Jiyou Li posed the mode-location conjecture. R. H. Hardin published the earlier occupancy counts in the On-Line Encyclopedia of Integer Sequences and credited Robert Gerbicz with a formula. Trureturing supplied the formal refutation. Priority for an explicit refutation remains undetermined.",
+      "motivation": "Li asks where the distribution of the largest part attains a mode when the number of parts is fixed and the total is twice that number. The journal conjecture suggests the floor of the binary logarithm of the number of parts and its successor as the two candidate positions.",
+      "statement": "For positive integers $n$ and $q$, let $A(n,q)$ count the ordered lists of exactly $n$ positive integers whose sum is $2n$ and whose largest part is exactly $q$. For every integer $n>2$, is there a positive integer $q$ such that\n\n$$\nq\\in\\bigl\\{\\lfloor\\log_2 n\\rfloor,\\ \\lfloor\\log_2 n\\rfloor+1\\bigr\\}\\quad\\text{and}\\quad A(n,r)\\le A(n,q)\\quad\\text{for every integer }r\\ge1?\n$$",
+      "title": "Li’s conjecture on the mode of the largest part in fixed-length compositions"
+    },
+    "zh": {
+      "contribution": "Lean 命题按最大部分的确切值计数有序正整数分拆，要求某个候选位置的计数至少达到每个正整数位置的计数。Trureturing 的固定声明用三项总和为六的情形否证这项断言。",
+      "credit": "众数位置猜想由李继友提出。哈丁较早在整数数列在线百科全书中发表了相应的占用计数，其中的公式署名罗伯特·格比奇。Trureturing 给出形式化否证。首次明确写出否证者的归属仍待考证。",
+      "motivation": "李继友研究固定项数的有序分拆。当总和是项数的两倍时，猜想把项数的二进制对数下取整及其后继作为最大部分分布的两个候选众数位置。",
+      "statement": "对正整数 $n$ 和 $q$，记 $A(n,q)$ 为恰有 $n$ 项、各项均为正整数、总和为 $2n$且最大部分恰为 $q$ 的有序列表数。对每个整数 $n>2$，是否都存在正整数 $q$，使得\n\n$$\nq\\in\\bigl\\{\\lfloor\\log_2 n\\rfloor,\\ \\lfloor\\log_2 n\\rfloor+1\\bigr\\}\\quad\\text{且}\\quad \\forall r\\ge1,\\ A(n,r)\\le A(n,q)\n$$\n\n其中 $r$ 遍历所有正整数？",
+      "title": "李继友关于固定长度有序分拆最大部分的众数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-141403-F7E2-LiFixedLengthCompositionMode",
+  "review_scope": {
+    "boundary_cases": "The first included input is three, for which the two candidate indices are one and two. At fixed length the exact-maximum count is zero when the proposed maximum is one or exceeds the length plus one.",
+    "correspondence": {
+      "conclusion": "Some index among the integer part of the binary logarithm and its successor attains at least the count at every positive index. Equality at multiple indices is allowed.",
+      "correspondence": "The composition subtype fixes the length and exact largest part. Its ambient type fixes the sum and positivity of all parts. The target applies this cardinality to the same length and total on both sides of the dominance comparison.",
+      "definitions": "The factors of the power of the bounded geometric sum are ordered. Adding one to each selected exponent identifies the coefficient at density one with positive parts of total twice their number. Subtracting the count with the previous cap leaves exact largest part.",
+      "hypotheses": "The target ranges over the natural numbers greater than two. The mode index and every comparison index are positive integers. Order matters in each count, and the logarithm is binary.",
+      "reviewer": "site-review-A0N2S0FqqXWAzCkozkw5esvMEKd9XtpbdMsTMqwya00",
+      "scope": "This is the density-one maximum-location clause in the range explicitly stated in the journal abstract. The weak-unimodality assertion has its own scope, and the earlier sufficiently-large-index versions have different quantifiers.",
+      "source_statement": "The maximum-location sentence in Jiyou Li’s published abstract gives the range above two and the two adjacent logarithmic indices. At density one its coefficient difference is the exact-largest-part count in the manuscript."
+    },
+    "dependencies": "The frozen target uses Mathlib composition and natural cardinality, the list fold for maximum, and the natural binary logarithm. The fixed Trureturing theorem is the reference for the later negation submission.",
+    "domains": "Positive integer parameters in the printed question agree with natural numbers guarded by the strict inequalities in Lean. The subtype contains ordered lists of positive natural numbers of the stated sum.",
+    "nonvacuity": "Every admitted length has a composition with all parts equal to two. The fixed result references the first admitted input and a legitimate comparison index that exceeds the counts at both proposed indices.",
+    "preparer": "site-publication-5b021db73bdafe3e97ced9635e6c23855d39033e",
+    "reviewer": "site-review-A0N2S0FqqXWAzCkozkw5esvMEKd9XtpbdMsTMqwya00",
+    "source_sha256": "2aa9c6743e8836ecc2472977005b40441d490332433252687753070d4c81af96",
+    "target_digest": "3a3086d1cebb7e14ed2ac5ab05e3c3eaf255d3a62dc7a917614e5aece35edb54"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jiyou Li"
+    ],
+    "locator": "Published abstract, maximum-location clause at density one. Conjecture Four, page three of the journal article.",
+    "path": "README.md",
+    "prior_credit": "Jiyou Li proposed the mode-location assertion. R. H. Hardin’s earlier OEIS table contains the counts used in the counterexample and credits Robert Gerbicz with a formula. The Trureturing blueprint gives a Lean refutation. The priority of an explicit refutation is undetermined.",
+    "revision": "5b021db73bdafe3e97ced9635e6c23855d39033e",
+    "sha256": "2aa9c6743e8836ecc2472977005b40441d490332433252687753070d4c81af96"
+  },
+  "source_digest": "2aa9c6743e8836ecc2472977005b40441d490332433252687753070d4c81af96",
+  "sources": {
+    "README.md": {
+      "sha256": "2aa9c6743e8836ecc2472977005b40441d490332433252687753070d4c81af96"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let count : ℕ → ℕ → ℕ → ℕ := fun length total maximum =>\n    Nat.card {composition : Composition total //\n      composition.length = length ∧ composition.blocks.foldr max 0 = maximum}\n  ∀ n : ℕ, 2 < n → ∃ q : ℕ, 0 < q ∧\n    (q = n.log2 ∨ q = n.log2 + 1) ∧\n    ∀ r : ℕ, 0 < r → count n (2 * n) r ≤ count n (2 * n) q\n",
+    "state": "preparing",
+    "target_digest": "3a3086d1cebb7e14ed2ac5ab05e3c3eaf255d3a62dc7a917614e5aece35edb54"
+  },
+  "target_id": "proposition"
+}
