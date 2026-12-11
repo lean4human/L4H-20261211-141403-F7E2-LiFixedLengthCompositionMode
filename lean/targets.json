@@ -24,6 +24,30 @@
           "value": "这个猜想为总和和长度固定的有序分拆预测最大部分分布的众数位置。猜想给出两个候选位置，允许并列众数。该分布的弱单峰性是另一个断言。"
         }
       },
+      "review": {
+        "boundary_cases": "The first included input is three, for which the two candidate indices are one and two. At fixed length the exact-maximum count is zero when the proposed maximum is one or exceeds the length plus one.",
+        "correspondence": {
+          "conclusion": "Some index among the integer part of the binary logarithm and its successor attains at least the count at every positive index. Equality at multiple indices is allowed.",
+          "correspondence": "The composition subtype fixes the length and exact largest part. Its ambient type fixes the sum and positivity of all parts. The target applies this cardinality to the same length and total on both sides of the dominance comparison.",
+          "definitions": "The factors of the power of the bounded geometric sum are ordered. Adding one to each selected exponent identifies the coefficient at density one with positive parts of total twice their number. Subtracting the count with the previous cap leaves exact largest part.",
+          "hypotheses": "The target ranges over the natural numbers greater than two. The mode index and every comparison index are positive integers. Order matters in each count, and the logarithm is binary.",
+          "reviewer": "site-review-A0N2S0FqqXWAzCkozkw5esvMEKd9XtpbdMsTMqwya00",
+          "scope": "This is the density-one maximum-location clause in the range explicitly stated in the journal abstract. The weak-unimodality assertion has its own scope, and the earlier sufficiently-large-index versions have different quantifiers.",
+          "source_statement": "The maximum-location sentence in Jiyou Li’s published abstract gives the range above two and the two adjacent logarithmic indices. At density one its coefficient difference is the exact-largest-part count in the manuscript."
+        },
+        "dependencies": "The frozen target uses Mathlib composition and natural cardinality, the list fold for maximum, and the natural binary logarithm. The fixed Trureturing theorem is the reference for the later negation submission.",
+        "domains": "Positive integer parameters in the printed question agree with natural numbers guarded by the strict inequalities in Lean. The subtype contains ordered lists of positive natural numbers of the stated sum.",
+        "evidence": {
+          "audit_sha256": "620a1fd9832538eb0e0b48d6f39d14432af00960ba0602c13754bf40b074d678",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dfc3a54218cb02441c0f31d3fe01fa08fed3ee35277f62236d8bbef82bf4d1d5"
+        },
+        "nonvacuity": "Every admitted length has a composition with all parts equal to two. The fixed result references the first admitted input and a legitimate comparison index that exceeds the counts at both proposed indices.",
+        "preparer": "site-publication-5b021db73bdafe3e97ced9635e6c23855d39033e",
+        "reviewer": "site-review-A0N2S0FqqXWAzCkozkw5esvMEKd9XtpbdMsTMqwya00",
+        "source_sha256": "2aa9c6743e8836ecc2472977005b40441d490332433252687753070d4c81af96",
+        "target_digest": "3a3086d1cebb7e14ed2ac5ab05e3c3eaf255d3a62dc7a917614e5aece35edb54"
+      },
       "source": {
         "authors": [
           "Jiyou Li"
@@ -34,7 +58,7 @@
         "revision": "5b021db73bdafe3e97ced9635e6c23855d39033e",
         "sha256": "2aa9c6743e8836ecc2472977005b40441d490332433252687753070d4c81af96"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3a3086d1cebb7e14ed2ac5ab05e3c3eaf255d3a62dc7a917614e5aece35edb54"
     }
   }
