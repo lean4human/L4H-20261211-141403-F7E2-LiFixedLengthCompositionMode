@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the first positive bound the only possible blocks would all equal one, so there are no admissible lists of the required total and length.",
+      "clause": "composition-count",
+      "conclusion": "The difference between the coefficient counts for consecutive upper bounds counts exactly the lists at the larger bound. The subtype expresses that exact bound by equality.",
+      "definitions": "Composition fixes the sum and positive ordered blocks. The subtype fixes the length and requires equality to the folded maximum, and natural cardinality counts those lists.",
+      "dependencies": "Mathlib composition provides an ordered block list with positivity and fixed sum, and natural cardinality applies to its finite fixed-total subtype.",
+      "hypotheses": "At density one the coefficient exponent sum is the number of factors. Adding one to each exponent gives the required positive parts with total twice the length.",
+      "nonvacuity": "For every admitted length the list consisting of twos qualifies at maximum two, so the row has at least one positive count.",
+      "quantifiers": "The count is defined uniformly for every allowed length and positive largest part, and the same count function is used for both indices.",
+      "scope_and_credit": "The coefficient definition is from Li’s abstract. The archived occupancy table supplies prior witness data and the Trureturing result gives the formal negation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths one and two are outside the stated range, and length three is the first case to which the condition applies.",
+      "clause": "universal-domain-and-witness",
+      "conclusion": "The existential asserts that some positive index satisfies both the location and global dominance conditions at that length.",
+      "definitions": "Lengths and candidate indices are natural numbers in Lean, with explicit guards recovering the positive integer domains used in the prose.",
+      "dependencies": "This clause depends on natural number order and ordinary universal and existential quantification. No asymptotic threshold occurs in the target.",
+      "hypotheses": "The journal abstract explicitly requires the length to exceed two, exactly matching the strict inequality before the existential quantifier.",
+      "nonvacuity": "Length three satisfies the premise and both candidate indices there are positive, so the witness condition has concrete content.",
+      "quantifiers": "The witness quantifier belongs inside the universal length quantifier, so the mode index may depend on the chosen length.",
+      "scope_and_credit": "This is the universal range of Li’s journal abstract. The earlier preprint location assertions are recorded with their own sufficiently large range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length three the floor is one and its successor is two. Both are eligible when testing the universal claim.",
+      "clause": "two-candidate-indices",
+      "conclusion": "Membership in the displayed two-element set agrees with the disjunction of the two equalities in Lean.",
+      "definitions": "At density one the logarithm base in the abstract is two. The natural binary logarithm gives its floor and addition of one gives the successor.",
+      "dependencies": "The location calculation uses the natural binary logarithm and successor arithmetic from the frozen Mathlib import.",
+      "hypotheses": "The floor of the binary logarithm and its successor are both positive whenever the length exceeds two.",
+      "nonvacuity": "The disjunction supplies two positions at which the same global maximum condition can be tested for each admitted length.",
+      "quantifiers": "The two alternatives constrain the same existentially chosen index for each input length.",
+      "scope_and_credit": "The two positions are given explicitly in the published abstract. The team Blueprint registers the corresponding original clause in its Definition One Point Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A comparison index above the length plus one has count zero because the other parts are positive, so the full positive index domain agrees with the count model.",
+      "clause": "maximum-comparison-and-ties",
+      "conclusion": "The comparison count is at most the chosen count. The weak inequality admits equality at any number of maximizers.",
+      "definitions": "The two counts use the identical ordered-composition length and total, with only the prescribed largest part changing.",
+      "dependencies": "The comparison uses natural order and the exact-maximum cardinality on each side, with no assumption about monotonicity of the sequence.",
+      "hypotheses": "The comparison index ranges over all positive integers, including the two candidates and positions outside the support of the count.",
+      "nonvacuity": "The fixed upstream proof compares the count at three with the counts at one and two in the three-part row and finds both comparisons fail.",
+      "quantifiers": "Every positive comparison index is tested against the same chosen index at the current length.",
+      "scope_and_credit": "Li’s maximum-location clause entails this dominance relation. The separate weak-unimodality clause remains a different original question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dfc3a54218cb02441c0f31d3fe01fa08fed3ee35277f62236d8bbef82bf4d1d5",
+  "repository": "lean4human/L4H-20261211-141403-F7E2-LiFixedLengthCompositionMode",
+  "reviewer_operation": "site-review-A0N2S0FqqXWAzCkozkw5esvMEKd9XtpbdMsTMqwya00",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Li’s published abstract states the coefficient count, the range above two, and both possible maximum locations. At density one the coefficient difference is the cardinality of ordered positive compositions with exactly the displayed largest part. The anchors cover the count, the length range, the positive witness, both candidate indices and the global weak inequality. The original abstract also states a separate weak-unimodality assertion, which has its own literature coordinate.",
+  "source_digest": "2aa9c6743e8836ecc2472977005b40441d490332433252687753070d4c81af96",
+  "target_id": "proposition"
+}
