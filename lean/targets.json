@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-141403-F7E2-LiFixedLengthCompositionMode",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $n$ and $q$, let $A(n,q)$ count the ordered lists of exactly $n$ positive integers whose sum is $2n$ and whose largest part is exactly $q$. For every integer $n>2$, is there a positive integer $q$ such that\n\n$$\nq\\in\\bigl\\{\\lfloor\\log_2 n\\rfloor,\\ \\lfloor\\log_2 n\\rfloor+1\\bigr\\}\\quad\\text{and}\\quad A(n,r)\\le A(n,q)\\quad\\text{for every integer }r\\ge1?\n$$",
+          "title": "Li’s conjecture on the mode of the largest part in fixed-length compositions",
+          "value": "The conjecture predicts the location of a mode of the largest part among compositions of fixed length and total. It gives two explicit positions and permits ties. The weak unimodality of the row is a separate assertion."
+        },
+        "zh": {
+          "statement": "对正整数 $n$ 和 $q$，记 $A(n,q)$ 为恰有 $n$ 项、各项均为正整数、总和为 $2n$且最大部分恰为 $q$ 的有序列表数。对每个整数 $n>2$，是否都存在正整数 $q$，使得\n\n$$\nq\\in\\bigl\\{\\lfloor\\log_2 n\\rfloor,\\ \\lfloor\\log_2 n\\rfloor+1\\bigr\\}\\quad\\text{且}\\quad \\forall r\\ge1,\\ A(n,r)\\le A(n,q)\n$$\n\n其中 $r$ 遍历所有正整数？",
+          "title": "李继友关于固定长度有序分拆最大部分的众数猜想",
+          "value": "这个猜想为总和和长度固定的有序分拆预测最大部分分布的众数位置。猜想给出两个候选位置，允许并列众数。该分布的弱单峰性是另一个断言。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jiyou Li"
+        ],
+        "locator": "Published abstract, maximum-location clause at density one. Conjecture Four, page three of the journal article.",
+        "path": "README.md",
+        "prior_credit": "Jiyou Li proposed the mode-location assertion. R. H. Hardin’s earlier OEIS table contains the counts used in the counterexample and credits Robert Gerbicz with a formula. The Trureturing blueprint gives a Lean refutation. The priority of an explicit refutation is undetermined.",
+        "revision": "5b021db73bdafe3e97ced9635e6c23855d39033e",
+        "sha256": "2aa9c6743e8836ecc2472977005b40441d490332433252687753070d4c81af96"
+      },
+      "state": "preparing",
+      "target_digest": "3a3086d1cebb7e14ed2ac5ab05e3c3eaf255d3a62dc7a917614e5aece35edb54"
+    }
+  }
 }
